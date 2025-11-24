@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WH-CHATSPACE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="chat-body">
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>WH-CHATSPACE</h2>
+
+    <div class="user-info">
+      <img id="myAvatar" src="" alt="avatar" style="width:36px;height:36px;border-radius:50%;object-fit:cover"/>
+      <p id="currentUser">Loading...</p>
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="menu">
+      <button onclick="openChannel('global')">🌍 Global Chat</button>
+      <button onclick="openChannel('friends')">👥 Friends</button>
+      <button onclick="openChannel('whitehat')">⚡ White Hat Forum</button>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>Profile</h4>
+      <button onclick="openProfile()">Edit Profile</button>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>Friends</h4>
+      <button onclick="openChannel('friends')">Friends</button>
+      <button onclick="openRequests()">Requests</button>
+      <button onclick="openInvite()">Invite</button>
+    </div>
+
+    <!-- Admin panel button (visible only for admin) -->
+    <button id="adminPanelBtn" style="display:none" onclick="openAdmin()">Admin Panel</button>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="chat-section">
+
+    <div class="chat-header">
+      <h3 id="channelName">Global Chat</h3>
+      <div id="channelMeta" style="font-size:12px;color:#aab"> </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <!-- messages appear here -->
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="messageInput" placeholder="Type a message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODALS -->
+<!-- Profile modal -->
+<div id="profileModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Edit Profile</h3>
+    <input id="editUsername" placeholder="New username" />
+    <input id="avatarFile" type="file" accept="image/*" />
+    <div style="margin-top:10px;">
+      <button onclick="saveProfile()">Save</button>
+      <button onclick="closeProfile()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Requests modal -->
+<div id="requestsModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Friend Requests</h3>
+    <div id="requestsList"></div>
+    <div style="margin-top:10px"><button onclick="closeRequests()">Close</button></div>
+  </div>
+</div>
+
+<!-- Admin modal -->
+<div id="adminModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Admin Panel</h3>
+    <input id="verifyEmailInput" placeholder="Email to verify" />
+    <button onclick="adminVerifyByEmail()">Verify User</button>
+    <h4 style="margin-top:12px">Unverified users</h4>
+    <div id="adminVerifyList"></div>
+    <div style="margin-top:10px"><button onclick="closeAdmin()">Close</button></div>
+  </div>
+</div>
+
+<!-- DM modal (used for starting a DM) -->
+<div id="dmModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Start DM</h3>
+    <div id="friendsListForDM"></div>
+    <div style="margin-top:10px"><button onclick="closeDM()">Close</button></div>
+  </div>
+</div>
+
+<!-- include chat script -->
+<script type="module" src="chat.js"></script>
+</body>
+</html>
